@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>樂漢芳｜你是哪一派熱紅酒愛好者？</title>
+  <!-- 引入溫暖手寫感的繁體中文字體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================
+       設計變數：溫暖冬日羊皮紙與熱紅酒色票
+       ========================= */
+    :root {
+      --bg-cream: #f8f0df;
+      --bg-warm: #eed9be;
+      --paper-light: #fff9ec;
+      --paper-edge: #dfc39a;
+      --wine-red: #8c2323;
+      --wine-dark: #5e1414;
+      --cinnamon: #8d4f28;
+      --forest-green: #3f6343;
+      --berry-pink: #c74747;
+      --gold-accent: #d99b38;
+      --text-main: #432818;
+      --text-muted: #6e4f3a;
+      --shadow-soft: 0 10px 28px rgba(78, 42, 18, 0.14);
+      --shadow-hover: 0 14px 32px rgba(140, 35, 35, 0.2);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      font-family: 'Zen Maru Gothic', "PingFang TC", "Microsoft JhengHei", sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 15% 15%, rgba(255, 250, 235, 0.9) 0%, transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(226, 179, 134, 0.45) 0%, transparent 50%),
+        radial-gradient(circle at 50% 90%, rgba(169, 68, 56, 0.18) 0%, transparent 55%),
+        linear-gradient(160deg, var(--bg-cream) 0%, var(--bg-warm) 100%);
+      overflow-x: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 14px;
+    }
+
+    /* 背景飄雪容器 */
+    .snow-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -20px;
+      color: rgba(255, 255, 255, 0.82);
+      user-select: none;
+      animation-name: snowfall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+      text-shadow: 0 0 6px rgba(255, 255, 255, 0.7);
+    }
+
+    @keyframes snowfall {
+      0% {
+        transform: translateY(-10vh) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 0.85;
+      }
+      100% {
+        transform: translateY(110vh) translateX(30px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* 主容器 */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    /* 頂部品牌徽章 */
+    .brand-bar {
+      text-align: center;
+      margin-bottom: 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--wine-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .brand-bar::before,
+    .brand-bar::after {
+      content: "";
+      width: 28px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--cinnamon), transparent);
+      opacity: 0.6;
+    }
+
+    /* 羊皮紙卡片主體 */
+    .parchment-card {
+      background:
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.9), transparent 55%),
+        var(--paper-light);
+      border: 2px solid var(--paper-edge);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft), inset 0 0 36px rgba(212, 175, 122, 0.25);
+      padding: 32px 26px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    /* 四角裝飾漿果/雪花小點 */
+    .corner-deco {
+      position: absolute;
+      font-size: 1.4rem;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+    .corner-tl { top: 12px; left: 16px; }
+    .corner-tr { top: 12px; right: 16px; }
+    .corner-bl { bottom: 12px; left: 16px; }
+    .corner-br { bottom: 12px; right: 16px; }
+
+    /* 畫面切換 */
+    .screen {
+      display: none;
+      animation: fadeSlideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* =========================
+       首頁樣式
+       ========================= */
+    .hero-badge {
+      display: inline-block;
+      background: var(--wine-red);
+      color: #fff8eb;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 5px 16px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 10px rgba(140, 35, 35, 0.25);
+      transform: rotate(-2deg);
+    }
+
+    .hero-title {
+      font-size: clamp(1.8rem, 4.8vw, 2.65rem);
+      font-weight: 900;
+      line-height: 1.28;
+      color: var(--wine-dark);
+      text-align: center;
+      margin-bottom: 10px;
+      letter-spacing: 0.03em;
+    }
+
+    .hero-subtitle {
+      text-align: center;
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    /* 角色對話框 */
+    .guides-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+
+    .guide-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff3df;
+      border: 1.5px solid #e6cb9f;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--cinnamon);
+    }
+
+    .guide-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    /* 主要 CTA 緞帶按鈕 */
+    .cta-wrap {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .btn-primary {
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, #a62b2b 0%, var(--wine-red) 55%, var(--wine-dark) 100%);
+      color: #fff9ec;
+      font-family: inherit;
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      padding: 15px 38px;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(140, 35, 35, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 12px 26px rgba(140, 35, 35, 0.4);
+      filter: brightness(1.05);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    /* 首頁四個派別預覽卡 */
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .preview-card {
+      background: #fffdf8;
+      border: 1.5px solid #e7d1ae;
+      border-radius: var(--radius-md);
+      padding: 14px 10px;
+      text-align: center;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .preview-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 18px rgba(120, 72, 32, 0.12);
+    }
+
+    .preview-icon {
+      font-size: 2rem;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .preview-name {
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--wine-dark);
+      margin-bottom: 4px;
+    }
+
+    .preview-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    /* =========================
+       問答畫面樣式
+       ========================= */
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--cinnamon);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #ebd8bc;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 24px;
+      box-shadow: inset 0 2px 4px rgba(80, 40, 15, 0.12);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 20%;
+      background: linear-gradient(90deg, var(--gold-accent), var(--berry-pink), var(--wine-red));
+      border-radius: 999px;
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .guide-comment {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #f5ebd8;
+      border: 1px solid #e2ca9e;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: var(--cinnamon);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .question-text {
+      font-size: clamp(1.25rem, 3.2vw, 1.6rem);
+      font-weight: 900;
+      color: var(--wine-dark);
+      line-height: 1.45;
+      margin-bottom: 22px;
+    }
+
+    .options-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .option-btn {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background: #fffdf7;
+      border: 2px solid #e5cda7;
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: all 0.2s ease;
+      box-shadow: 0 3px 8px rgba(100, 60, 25, 0.06);
+    }
+
+    .option-btn:hover {
+      border-color: var(--wine-red);
+      background: #fff4ea;
+      transform: translateX(4px);
+      box-shadow: 0 6px 14px rgba(140, 35, 35, 0.14);
+    }
+
+    .option-btn:active {
+      transform: scale(0.99);
+    }
+
+    .option-emoji {
+      font-size: 1.55rem;
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      background: #f9eedc;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+    }
+
+    .quiz-footer {
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    .btn-ghost {
+      appearance: none;
+      background: transparent;
+      border: 1.5px solid #d5b890;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      background: #f2e4cc;
+      color: var(--text-main);
+    }
+
+    /* =========================
+       結果畫面樣式
+       ========================= */
+    .result-banner {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .result-tag {
+      display: inline-block;
+      background: var(--forest-green);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.08em;
+    }
+
+    .result-icon-wrap {
+      width: 106px;
+      height: 106px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fffdf7 0%, #f5e1be 100%);
+      border: 3px solid var(--paper-edge);
+      display: grid;
+      place-items: center;
+      font-size: 3.4rem;
+      box-shadow: 0 10px 24px rgba(120, 65, 25, 0.16);
+      animation: floatCup 3s ease-in-out infinite;
+    }
+
+    @keyframes floatCup {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .result-title {
+      font-size: clamp(1.7rem, 4.4vw, 2.3rem);
+      font-weight: 900;
+      color: var(--wine-dark);
+      margin-bottom: 6px;
+    }
+
+    .result-subtitle {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--cinnamon);
+    }
+
+    .result-box {
+      background: #fffdf7;
+      border: 1.5px solid #e6cda6;
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 18px;
+      line-height: 1.75;
+    }
+
+    .result-desc {
+      font-size: 1rem;
+      color: var(--text-main);
+      margin-bottom: 16px;
+    }
+
+    .recipe-title {
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: var(--wine-red);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .flavor-tag {
+      background: #f6e7cf;
+      color: var(--wine-dark);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid #dfc192;
+    }
+
+    .note-box {
+      background: #f7f1e3;
+      border-left: 4px solid var(--cinnamon);
+      padding: 12px 14px;
+      border-radius: 0 12px 12px 0;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .result-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+
+    .btn-secondary {
+      appearance: none;
+      cursor: pointer;
+      background: #fff8eb;
+      border: 2px solid var(--wine-red);
+      color: var(--wine-red);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 900;
+      padding: 12px 24px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--wine-red);
+      color: #fff;
+    }
+
+    /* 結果頁：留資表單區塊 */
+    .submit-form-box {
+      background: #fff8eb;
+      border: 1.5px dashed #d5b282;
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-top: 16px;
+    }
+
+    .submit-form-title {
+      font-size: 0.98rem;
+      font-weight: 900;
+      color: var(--wine-dark);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid #e2c598;
+      border-radius: 12px;
+      background: #fffdf8;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-input:focus {
+      border-color: var(--wine-red);
+      box-shadow: 0 0 0 3px rgba(140, 35, 35, 0.12);
+    }
+
+    .btn-submit-sheet {
+      width: 100%;
+      justify-content: center;
+      padding: 12px 24px;
+      font-size: 1rem;
+    }
+
+    .btn-submit-sheet:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    @media (max-width: 680px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* 提示訊息 (取代 alert) */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(67, 40, 24, 0.94);
+      color: #fff9ec;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      z-index: 50;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* 手機響應式調整 */
+    @media (max-width: 680px) {
+      .parchment-card {
+        padding: 24px 18px;
+      }
+      .preview-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .guides-row {
+        gap: 10px;
+      }
+      .btn-primary {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 背景飄雪 -->
+  <div class="snow-container" id="snowContainer" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <div class="brand-bar">樂漢芳｜草木風味研究所</div>
+
+    <section class="parchment-card">
+      <!-- 四角裝飾 -->
+      <span class="corner-deco corner-tl" aria-hidden="true">🍒</span>
+      <span class="corner-deco corner-tr" aria-hidden="true">❄️</span>
+      <span class="corner-deco corner-bl" aria-hidden="true">🌿</span>
+      <span class="corner-deco corner-br" aria-hidden="true">✨</span>
+
+      <!-- 畫面一：首頁 -->
+      <div id="screenStart" class="screen active">
+        <div style="text-align: center;">
+          <span class="hero-badge">小遊戲・冬日風味占卜</span>
+        </div>
+        <h1 class="hero-title">你是哪一派<br />熱紅酒愛好者？</h1>
+        <p class="hero-subtitle">回答 5 個簡單的小問題，<br />讓小葉與小研幫你找出專屬的冬日香氣風味！</p>
+
+        <div class="guides-row">
+          <div class="guide-pill">
+            <span class="guide-avatar">👧</span>
+            <span>小葉（觀察風味）</span>
+          </div>
+          <div class="guide-pill">
+            <span class="guide-avatar">🧑‍🔬</span>
+            <span>小研（研究配方）</span>
+          </div>
+        </div>
+
+        <div class="cta-wrap">
+          <button id="btnStart" class="btn-primary" type="button">
+            立即開始測驗 <span>▶</span>
+          </button>
+        </div>
+
+        <div class="preview-grid">
+          <div class="preview-card">
+            <span class="preview-icon">🍊</span>
+            <div class="preview-name">水果派</div>
+            <div class="preview-desc">喜歡酸甜果香</div>
+          </div>
+          <div class="preview-card">
+            <span class="preview-icon">🫚</span>
+            <div class="preview-name">香料派</div>
+            <div class="preview-desc">喜歡溫暖辛香</div>
+          </div>
+          <div class="preview-card">
+            <span class="preview-icon">🌼</span>
+            <div class="preview-name">無酒精派</div>
+            <div class="preview-desc">享受節慶香氣</div>
+          </div>
+          <div class="preview-card">
+            <span class="preview-icon">🍒</span>
+            <div class="preview-name">百味冒險家</div>
+            <div class="preview-desc">都想試試！</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 畫面二：問答頁 -->
+      <div id="screenQuiz" class="screen">
+        <div class="quiz-header">
+          <span id="questionCounter">第 1 / 5 題</span>
+          <span id="progressPercent">20%</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+
+        <div id="guideComment" class="guide-comment">👧 小葉問你：</div>
+        <h2 id="questionText" class="question-text">問題載入中...</h2>
+
+        <div id="optionsList" class="options-list"></div>
+
+        <div class="quiz-footer">
+          <button id="btnPrev" class="btn-ghost" type="button">← 上一題</button>
+        </div>
+      </div>
+
+      <!-- 畫面三：結果頁 -->
+      <div id="screenResult" class="screen">
+        <div class="result-banner">
+          <span class="result-tag">測驗完成！你的專屬風味</span>
+          <div id="resultIcon" class="result-icon-wrap">🍷</div>
+          <h2 id="resultTitle" class="result-title">水果派</h2>
+          <p id="resultSubtitle" class="result-subtitle">喜歡酸甜果香</p>
+        </div>
+
+        <div class="result-box">
+          <p id="resultDesc" class="result-desc"></p>
+
+          <div class="recipe-title">✨ 推薦你的必備風味元素</div>
+          <div id="resultTags" class="tags-row"></div>
+
+          <div id="resultNote" class="note-box"></div>
+        </div>
+
+        <!-- 留資訂閱表單 -->
+        <form id="sheetForm" class="submit-form-box">
+          <div class="submit-form-title">📩 留下 Email，未來有冬日新品或手作活動優先通知你！</div>
+          <div class="form-grid">
+            <input
+              type="text"
+              id="userName"
+              class="form-input"
+              placeholder="你的暱稱（必填）"
+              required
+            />
+            <input
+              type="email"
+              id="userEmail"
+              class="form-input"
+              placeholder="Email（活動與新品通知用）"
+            />
+          </div>
+          <button id="btnSubmitSheet" class="btn-primary btn-submit-sheet" type="submit">
+            訂閱風味通知 ✦
+          </button>
+        </form>
+
+        <div class="result-actions">
+          <button id="btnCopy" class="btn-primary" type="button">📋 複製我的測驗結果</button>
+          <button id="btnRestart" class="btn-secondary" type="button">🔄 再測一次</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // =========================
+    // 1. 題庫與派別計分資料
+    // =========================
+    const QUESTIONS = [
+      {
+        guide: "👧 小葉觀察中：",
+        text: "冷冷的冬夜推開家門，你最先想聞到什麼樣的香氣？",
+        options: [
+          { emoji: "🍊", text: "現切甜橙與蘋果的清甜果香", type: "fruit" },
+          { emoji: "🪵", text: "肉桂棒與八角散發的濃郁木質辛香", type: "spice" },
+          { emoji: "🌼", text: "溫柔舒緩的洋甘菊與草本茶香", type: "nonalcohol" },
+          { emoji: "✨", text: "有驚喜感的酸甜莓果混搭神祕香料", type: "adventurer" }
+        ]
+      },
+      {
+        guide: "🧑‍🔬 小研做筆記：",
+        text: "平時挑飲料或甜點時，你的味蕾最容易被哪一種口感吸引？",
+        options: [
+          { emoji: "🍎", text: "果香飽滿、酸酸甜甜超順口", type: "fruit" },
+          { emoji: "🔥", text: "層次厚實、尾韻帶點暖暖辛辣感", type: "spice" },
+          { emoji: "🍵", text: "清爽零負擔、喝完身心很放鬆", type: "nonalcohol" },
+          { emoji: "🎨", text: "風味越多變越好，每次喝都像開盲盒", type: "adventurer" }
+        ]
+      },
+      {
+        guide: "👧 小葉問你：",
+        text: "週末想煮一鍋熱飲，你心目中最完美的享受時光是？",
+        options: [
+          { emoji: "🎬", text: "切好滿滿水果片，配一部溫馨電影", type: "fruit" },
+          { emoji: "🕯️", text: "點上香氛蠟燭，慢慢感受香料熬煮", type: "spice" },
+          { emoji: "🛋️", text: "睡前來一杯無咖啡因又無酒精的溫暖", type: "nonalcohol" },
+          { emoji: "🎉", text: "找朋友開派對，大家一起亂加料試喝", type: "adventurer" }
+        ]
+      },
+      {
+        guide: "🧑‍🔬 小研很好奇：",
+        text: "如果可以在杯子裡多加一樣「秘密武器」，你會選？",
+        options: [
+          { emoji: "🍋", text: "新鮮黃檸檬片與一匙蜂蜜", type: "fruit" },
+          { emoji: "⭐", text: "丁香、肉豆蔻與一顆完整八角", type: "spice" },
+          { emoji: "🍇", text: "天然葡萄汁或花草茶包當基底", type: "nonalcohol" },
+          { emoji: "🍒", text: "酸甜蔓越莓、迷迭香再撒點粉紅胡椒", type: "adventurer" }
+        ]
+      },
+      {
+        guide: "👧 小葉的最後一題：",
+        text: "喝完這杯熱紅酒後，你希望心情變得怎麼樣？",
+        options: [
+          { emoji: "☀️", text: "像冬日暖陽一樣明亮又甜甜的", type: "fruit" },
+          { emoji: "🧣", text: "像圍上厚圍巾一樣從頭暖到腳", type: "spice" },
+          { emoji: "🌙", text: "像躺在柔軟被窩裡一樣平靜舒壓", type: "nonalcohol" },
+          { emoji: "🚀", text: "充滿好奇心，立刻想挑戰下一種配方", type: "adventurer" }
+        ]
+      }
+    ];
+
+    const RESULTS = {
+      fruit: {
+        icon: "🍊",
+        title: "水果派",
+        subtitle: "喜歡酸甜果香・冬日裡的明亮暖陽",
+        desc: "你喜歡輕鬆、自然又討喜的風味！對你來說，一杯完美的熱紅酒一定要有滿滿的果香，甜橙、蘋果與微微的果酸交織在一起，喝起來順口不厚重，就像冬日午後灑進窗邊的陽光。",
+        tags: ["甜橙片", "蜜蘋果", "檸檬皮", "蜂蜜", "柔和紅酒"],
+        note: "🧑‍🔬 小研推薦筆記：煮熱紅酒時可以先把水果小火熬出果汁，最後再倒入紅酒微溫，果香會最鮮甜喔！"
+      },
+      spice: {
+        icon: "🫚",
+        title: "香料派",
+        subtitle: "喜歡溫暖辛香・經典濃郁的療癒系",
+        desc: "你是標準的「香氣控」，非常懂得欣賞經典的冬日辛香料！肉桂、八角與丁香在鍋中慢慢釋放的木質暖香，能立刻把寒冷趕跑，帶來滿滿的安全感與儀式感。",
+        tags: ["錫蘭肉桂", "八角", "丁香", "肉豆蔻", "黑糖"],
+        note: "👧 小葉觀察筆記：稍微乾煎過香料再煮，香氣會更立體，整間屋子都會像歐洲聖誕市集一樣迷人！"
+      },
+      nonalcohol: {
+        icon: "🌼",
+        title: "無酒精派",
+        subtitle: "享受節慶香氣・溫柔無負擔的享受",
+        desc: "比起微醺感，你更重視那份「節慶的溫暖與放鬆」！用草本茶、花果茶或天然果汁取代紅酒，一樣能擁有熱騰騰的冬日儀式感，不論什麼時間都能安心喝上一杯。",
+        tags: ["洋甘菊", "洛神花", "葡萄汁", "蘋果汁", "甜菊葉"],
+        note: "🧑‍🔬 小研推薦筆記：無酒精熱紅酒非常適合搭配睡前時光，加入一點柑橘皮與洋甘菊，舒壓效果滿分！"
+      },
+      adventurer: {
+        icon: "🍒",
+        title: "百味冒險家",
+        subtitle: "都想試試！・充滿驚喜的風味玩家",
+        desc: "你擁有一顆開放又充滿好奇心的味蕾！酸的、甜的、辛香的、花草的你全部都想體驗看看。對你來說，煮熱紅酒最大的樂趣就是自由混搭，創造出只屬於今天的獨特風味。",
+        tags: ["綜合莓果", "迷迭香", "生薑片", "粉紅胡椒", "果乾"],
+        note: "👧 小葉觀察筆記：建議準備「迷你試喝杯」，每次多加一種香料或香草就試一口，記錄下你的夢幻比例！"
+      }
+    };
+
+    // =========================
+    // 2. 狀態管理與 DOM 參照
+    // =========================
+    let currentStep = 0;
+    const answers = [];
+
+    const screenStart = document.getElementById("screenStart");
+    const screenQuiz = document.getElementById("screenQuiz");
+    const screenResult = document.getElementById("screenResult");
+
+    const btnStart = document.getElementById("btnStart");
+    const btnPrev = document.getElementById("btnPrev");
+    const btnRestart = document.getElementById("btnRestart");
+    const btnCopy = document.getElementById("btnCopy");
+
+    const questionCounter = document.getElementById("questionCounter");
+    const progressPercent = document.getElementById("progressPercent");
+    const progressFill = document.getElementById("progressFill");
+    const guideComment = document.getElementById("guideComment");
+    const questionText = document.getElementById("questionText");
+    const optionsList = document.getElementById("optionsList");
+
+    const resultIcon = document.getElementById("resultIcon");
+    const resultTitle = document.getElementById("resultTitle");
+    const resultSubtitle = document.getElementById("resultSubtitle");
+    const resultDesc = document.getElementById("resultDesc");
+    const resultTags = document.getElementById("resultTags");
+    const resultNote = document.getElementById("resultNote");
+    const toast = document.getElementById("toast");
+
+    let currentResultKey = "fruit";
+
+    // 已填入你部署的 Google Apps Script 網頁應用程式網址
+    const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyaPveg217HgxsiTzDRCSB8BnrSfAUMAHF7BrVXRZ4k0l8VcMLHy-hMZcDW7cgR-U05/exec";
+
+    const sheetForm = document.getElementById("sheetForm");
+    const userNameInput = document.getElementById("userName");
+    const userEmailInput = document.getElementById("userEmail");
+    const btnSubmitSheet = document.getElementById("btnSubmitSheet");
+
+    // =========================
+    // 3. 畫面控制與渲染邏輯
+    // =========================
+    function showScreen(target) {
+      [screenStart, screenQuiz, screenResult].forEach(el => el.classList.remove("active"));
+      target.classList.add("active");
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentStep];
+      const total = QUESTIONS.length;
+      const pct = Math.round(((currentStep + 1) / total) * 100);
+
+      questionCounter.textContent = `第 ${currentStep + 1} / ${total} 題`;
+      progressPercent.textContent = `${pct}%`;
+      progressFill.style.width = `${pct}%`;
+      guideComment.textContent = q.guide;
+      questionText.textContent = q.text;
+
+      // 重新建立選項按鈕
+      optionsList.innerHTML = "";
+      q.options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.innerHTML = `
+          <span class="option-emoji">${opt.emoji}</span>
+          <span>${opt.text}</span>
+        `;
+        btn.addEventListener("click", () => handleSelectOption(opt.type));
+        optionsList.appendChild(btn);
+      });
+
+      btnPrev.style.visibility = currentStep === 0 ? "hidden" : "visible";
+    }
+
+    function handleSelectOption(type) {
+      answers[currentStep] = type;
+
+      if (currentStep < QUESTIONS.length - 1) {
+        currentStep++;
+        renderQuestion();
+      } else {
+        calculateAndShowResult();
+      }
+    }
+
+    function calculateAndShowResult() {
+      const scores = {
+        fruit: 0,
+        spice: 0,
+        nonalcohol: 0,
+        adventurer: 0
+      };
+
+      answers.forEach(type => {
+        if (scores[type] !== undefined) {
+          scores[type]++;
+        }
+      });
+
+      // 找出最高分的派別
+      let maxScore = -1;
+      let topTypes = [];
+      for (const [key, val] of Object.entries(scores)) {
+        if (val > maxScore) {
+          maxScore = val;
+          topTypes = [key];
+        } else if (val === maxScore) {
+          topTypes.push(key);
+        }
+      }
+
+      // 如果有同分情況，代表什麼都喜歡一點 -> 推薦為「百味冒險家」
+      currentResultKey = topTypes.length > 1 ? "adventurer" : topTypes[0];
+      const data = RESULTS[currentResultKey];
+
+      resultIcon.textContent = data.icon;
+      resultTitle.textContent = data.title;
+      resultSubtitle.textContent = data.subtitle;
+      resultDesc.textContent = data.desc;
+      resultNote.textContent = data.note;
+
+      resultTags.innerHTML = "";
+      data.tags.forEach(tag => {
+        const span = document.createElement("span");
+        span.className = "flavor-tag";
+        span.textContent = `# ${tag}`;
+        resultTags.appendChild(span);
+      });
+
+      showScreen(screenResult);
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2200);
+    }
+
+    // =========================
+    // 4. 事件綁定
+    // =========================
+    btnStart.addEventListener("click", () => {
+      currentStep = 0;
+      answers.length = 0;
+      renderQuestion();
+      showScreen(screenQuiz);
+    });
+
+    btnPrev.addEventListener("click", () => {
+      if (currentStep > 0) {
+        currentStep--;
+        renderQuestion();
+      }
+    });
+
+    btnRestart.addEventListener("click", () => {
+      // 重置表單狀態
+      sheetForm.reset();
+      btnSubmitSheet.disabled = false;
+      btnSubmitSheet.textContent = "訂閱風味通知 ✦";
+      showScreen(screenStart);
+    });
+
+    // 送出表單資料至 Google 試算表（避開 CORS 預檢錯誤）
+    sheetForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const name = userNameInput.value.trim();
+      const email = userEmailInput.value.trim();
+      if (!name) {
+        showToast("請先輸入你的暱稱喔！");
+        return;
+      }
+
+      const data = RESULTS[currentResultKey];
+      const payload = {
+        name: name,
+        email: email,
+        resultType: data.title,
+        recommendedTags: data.tags.join("、"),
+        answers: answers.join(",")
+      };
+
+      btnSubmitSheet.disabled = true;
+      btnSubmitSheet.textContent = "資料送出中...";
+
+      try {
+        // 使用 text/plain + no-cors 可完全避開 Google Apps Script 的 CORS 預檢錯誤
+        await fetch(GAS_WEB_APP_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        btnSubmitSheet.textContent = "已成功訂閱！✓";
+        showToast("感謝訂閱！有新品或手作活動會第一時間通知你～");
+      } catch (err) {
+        btnSubmitSheet.disabled = false;
+        btnSubmitSheet.textContent = "訂閱風味通知 ✦";
+        showToast("送出失敗，請稍後再試或檢查網路狀態。");
+      }
+    });
+
+    btnCopy.addEventListener("click", () => {
+      const data = RESULTS[currentResultKey];
+      const text = `我在「樂漢芳｜草木風味研究所」的熱紅酒小遊戲中，測出是【${data.title}】${data.icon}！\n${data.subtitle}\n推薦元素：${data.tags.join("、")}`;
+
+      // 使用 execCommand 確保在 iframe 內也能順利複製
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast("已複製結果，快去分享給朋友吧！");
+      } catch (err) {
+        showToast("複製失敗，請手動截圖分享～");
+      }
+      document.body.removeChild(textarea);
+    });
+
+    // =========================
+    // 5. 生成柔和的飄雪動畫
+    // =========================
+    function createSnowflakes() {
+      const container = document.getElementById("snowContainer");
+      const symbols = ["❄", "❅", "✦", "•"];
+      const count = 22;
+
+      for (let i = 0; i < count; i++) {
+        const flake = document.createElement("span");
+        flake.className = "snowflake";
+        flake.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        flake.style.left = `${Math.random() * 100}%`;
+        flake.style.fontSize = `${Math.random() * 14 + 10}px`;
+        flake.style.animationDuration = `${Math.random() * 8 + 8}s`;
+        flake.style.animationDelay = `${Math.random() * -15}s`;
+        container.appendChild(flake);
+      }
+    }
+
+    createSnowflakes();
+  </script>
+</body>
+</html>
